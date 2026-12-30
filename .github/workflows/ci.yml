@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies and CJK font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          python -m pip install --upgrade pip
+          python -m pip install numpy pillow fonttools
+
+      - name: Compile all Python files
+        run: |
+          python - <<'EOF'
+          import pathlib, py_compile
+          files = sorted(pathlib.Path(".").rglob("*.py"))
+          for f in files:
+              py_compile.compile(str(f), doraise=True)
+          print(f"Compiled {len(files)} Python files cleanly.")
+          EOF
+
+      - name: Validate Colab notebook syntax and clean state
+        run: |
+          python - <<'EOF'
+          import ast, json, pathlib
+          nb_path = pathlib.Path("colab/HQU_Xiamen_V12_6_Colab.ipynb")
+          nb = json.loads(nb_path.read_text(encoding="utf-8"))
+          code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+          assert code_cells, "No code cells found"
+          for idx, cell in enumerate(code_cells):
+              src = "".join(cell["source"])
+              ast.parse(src, filename=f"{nb_path.name}#code_cell_{idx}")
+              assert cell.get("outputs", []) == [], f"Code cell {idx} has non-empty outputs"
+              assert cell.get("execution_count") is None, f"Code cell {idx} has non-null execution_count"
+          print(f"Validated {len(code_cells)} code cells cleanly (syntax + zero outputs).")
+          EOF
+
+      - name: Run offline host integration tests
+        working-directory: blender
+        run: python v126_host_test.py
+
+  web-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build production bundle
+        run: npm run build

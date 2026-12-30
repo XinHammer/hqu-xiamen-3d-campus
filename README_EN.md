@@ -4,6 +4,7 @@
 
 **69 Pure On-Campus Buildings · 4.55M Watertight Triangles · Blender 5.2 Cycles OptiX 60s Seamless Loop + Three.js Explorer**
 
+[![CI](https://github.com/XinHammer/hqu-xiamen-3d-campus/actions/workflows/ci.yml/badge.svg)](https://github.com/XinHammer/hqu-xiamen-3d-campus/actions/workflows/ci.yml)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](./LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/3D%20Assets-CC%20BY--NC%204.0-orange.svg)](./LICENSE-ASSETS)
 [![Blender 5.2](https://img.shields.io/badge/Blender-5.2%20Cycles%20OptiX-EA7600.svg)](https://www.blender.org/)
@@ -52,22 +53,37 @@
 
 ### 1. One-Click Google Colab Rendering
 
-1. Download **`hqu-v126-colab-bundle.zip`** (SHA-256: `748d934360240e60cd758cc07e2fa364c801f0287c9bc64bbf44d84c283403f0`) from **GitHub Releases** and verify against `SHA256SUMS.txt`.
-2. Open [`colab/HQU_Xiamen_V12_6_Colab.ipynb`](./colab/HQU_Xiamen_V12_6_Colab.ipynb) in Google Colab on an **NVIDIA GPU** runtime (L4 or T4 High-RAM recommended).
-3. Keep `MOUNT_DRIVE = False`, set `BUNDLE_URL` (or upload interactively in Cell 1):
+Release `v12.6.0` page: [`https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/tag/v12.6.0`](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/tag/v12.6.0)
+
+| Asset | Direct Download | Size | Description |
+| --- | --- | --- | --- |
+| `hqu-v126-colab-bundle.zip` | [Download](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-v126-colab-bundle.zip) | 44.2 MB | Clean copyright-free Colab render bundle (13 V4 `.blend` scenes + scripts + font) |
+| `hqu-campus-glb-assets.zip` | [Download](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-campus-glb-assets.zip) | 13.1 MB | 31 pure on-campus GLBs (extract into `web/public/`) |
+| `HQU_V12_6_16x9_silent_demo.mp4` | [Download](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/HQU_V12_6_16x9_silent_demo.mp4) | 137.0 MB | Silent 1080p 30fps 60.000s reference video (H.264 High, 0 audio tracks) |
+| `SHA256SUMS.txt` | [Download](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/SHA256SUMS.txt) | 284 B | SHA-256 checksums for all release assets |
+
+```bash
+# Download the Colab bundle and verify its SHA-256 checksum
+curl -L -o hqu-v126-colab-bundle.zip https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-v126-colab-bundle.zip
+curl -L -o SHA256SUMS.txt https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/SHA256SUMS.txt
+sha256sum -c --ignore-missing SHA256SUMS.txt
+```
+
+1. Open [`colab/HQU_Xiamen_V12_6_Colab.ipynb`](./colab/HQU_Xiamen_V12_6_Colab.ipynb) in Google Colab on an **NVIDIA GPU** runtime (L4 or T4 High-RAM recommended).
+2. Cell 1 keeps `MOUNT_DRIVE = False` and comes pre-filled with the official `v12.6.0` `BUNDLE_URL` (SHA-256: `748d934360240e60cd758cc07e2fa364c801f0287c9bc64bbf44d84c283403f0`)—just run it to download and verify automatically:
    - `MODE = "LOOKDEV_V126"` renders 16 lookdev pairs (or set `ONLY_FRAMES = "1316"` / `"1220,1316"` for a ~3-minute single-worker check).
    - `MODE = "CINEMA_60S_16X9"` supports resumable `FRAME_START` / `FRAME_END` segments and outputs both labeled and clean 1080p 30fps 60.000s H.264 MP4s.
-4. **Optional Royalty-Free Audio**: Zero third-party copyrighted audio is bundled. Leaving `BGM_PATH = ""` outputs a clean silent 60.000s MP4; to add your own licensed/CC0 track, upload it to `/content/` and set `BGM_PATH = "/content/your_track.m4a"` (`.m4a` / `.mp3` / `.wav` / `.aac`).
-
-A silent 1080p 30fps reference video (`HQU_V12_6_16x9_silent_demo.mp4`, 0 audio tracks) is also attached in **GitHub Releases**.
+3. **Optional Royalty-Free Audio**: Zero third-party copyrighted audio is bundled. Leaving `BGM_PATH = ""` outputs a clean silent 60.000s MP4; to add your own licensed/CC0 track, upload it to `/content/` and set `BGM_PATH = "/content/your_track.m4a"` (`.m4a` / `.mp3` / `.wav` / `.aac`).
 
 ### 2. Local Three.js Interactive Explorer
 
 ```bash
 cd web
 npm install
-# Download hqu-campus-glb-assets.zip (~13 MB compressed, 31 pure on-campus GLBs) from Releases
-# and extract into web/public/
+# Download hqu-campus-glb-assets.zip (~13.1 MB, 31 pure on-campus GLBs) and extract into web/public/
+curl -L -o hqu-campus-glb-assets.zip https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-campus-glb-assets.zip
+unzip -o hqu-campus-glb-assets.zip -d public/
+rm hqu-campus-glb-assets.zip
 npm run dev
 ```
 

@@ -4,6 +4,7 @@
 
 **纯校内 69 栋建筑 · 455 万三角面零穿模 · Blender 5.2 Cycles OptiX 60 秒无缝闭环大片 + Three.js 实时漫游**
 
+[![CI](https://github.com/XinHammer/hqu-xiamen-3d-campus/actions/workflows/ci.yml/badge.svg)](https://github.com/XinHammer/hqu-xiamen-3d-campus/actions/workflows/ci.yml)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](./LICENSE)
 [![Assets License: CC BY-NC 4.0](https://img.shields.io/badge/3D%20Assets-CC%20BY--NC%204.0-orange.svg)](./LICENSE-ASSETS)
 [![Blender 5.2](https://img.shields.io/badge/Blender-5.2%20Cycles%20OptiX-EA7600.svg)](https://www.blender.org/)
@@ -78,22 +79,37 @@ hqu-xiamen-3d-campus/
 
 ### 1. 一键 Google Colab 云端渲染复现
 
-1. 从本仓库 **GitHub Releases** 下载无版权渲染资产包 `hqu-v126-colab-bundle.zip`（与 `SHA256SUMS.txt` 核对校验值，SHA-256：`748d934360240e60cd758cc07e2fa364c801f0287c9bc64bbf44d84c283403f0`）。
-2. 在 Google Colab 打开 [`colab/HQU_Xiamen_V12_6_Colab.ipynb`](./colab/HQU_Xiamen_V12_6_Colab.ipynb)，选择 **NVIDIA GPU**（推荐 L4 或 T4 High-RAM）。
-3. 在第 1 格保持默认 `MOUNT_DRIVE = False`，填入 `BUNDLE_URL`（或交互上传 ZIP）：
+Release `v12.6.0` 总页：[`https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/tag/v12.6.0`](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/tag/v12.6.0)
+
+| 附件 | 直链下载 | 体积 | 说明 |
+| --- | --- | --- | --- |
+| `hqu-v126-colab-bundle.zip` | [下载](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-v126-colab-bundle.zip) | 44.2 MB | Colab 洁净无版权渲染资产包（13 个 V4 `.blend` + 脚本 + 字体） |
+| `hqu-campus-glb-assets.zip` | [下载](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-campus-glb-assets.zip) | 13.1 MB | 31 个纯校内 GLB 模型包（解压至 `web/public/`） |
+| `HQU_V12_6_16x9_silent_demo.mp4` | [下载](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/HQU_V12_6_16x9_silent_demo.mp4) | 137.0 MB | 无版权静音演示成片（1920×1080，30fps，60.000s，H.264 High，0 音轨） |
+| `SHA256SUMS.txt` | [下载](https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/SHA256SUMS.txt) | 284 B | 全部附件 SHA-256 校验清单 |
+
+```bash
+# 一键下载 Colab 资产包与校验文件并核对
+curl -L -o hqu-v126-colab-bundle.zip https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-v126-colab-bundle.zip
+curl -L -o SHA256SUMS.txt https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/SHA256SUMS.txt
+sha256sum -c --ignore-missing SHA256SUMS.txt
+```
+
+1. 在 Google Colab 打开 [`colab/HQU_Xiamen_V12_6_Colab.ipynb`](./colab/HQU_Xiamen_V12_6_Colab.ipynb)，选择 **NVIDIA GPU**（推荐 L4 或 T4 High-RAM）。
+2. 第 1 格已默认保持 `MOUNT_DRIVE = False` 并预填 `v12.6.0` 官方 `BUNDLE_URL`（核对 SHA-256：`748d934360240e60cd758cc07e2fa364c801f0287c9bc64bbf44d84c283403f0`），直接运行即可自动下载并校验：
    - `MODE = "LOOKDEV_V126"`：渲染 16 帧关键时刻审片图；可填 `ONLY_FRAMES = "1316"` 或 `"1220,1316"` 极速单帧复验。
    - `MODE = "CINEMA_60S_16X9"`：断点续渲 1–1,800 帧并输出 1080p 30fps 双版成片（带名牌版 + 纯净无字版）。
-4. **如何添加自己的无版权配乐**：开源发行包**严禁且不含任何第三方版权音频**。`BGM_PATH` 留空时默认生成纯净静音 `60.000s` MP4；若需配乐，上传你拥有授权/CC0 的音频至 `/content/` 并填写 `BGM_PATH = "/content/your_bgm.m4a"`（支持 `.m4a` / `.mp3` / `.wav` / `.aac`）。
-
-> 你也可直接在 Releases 观看无版权静音演示成片 `HQU_V12_6_16x9_silent_demo.mp4`（1920×1080，30fps，60.000s，H.264 High，0 音轨）。
+3. **如何添加自己的无版权配乐**：开源发行包**严禁且不含任何第三方版权音频**。`BGM_PATH` 留空时默认生成纯净静音 `60.000s` MP4；若需配乐，上传你拥有授权/CC0 的音频至 `/content/` 并填写 `BGM_PATH = "/content/your_bgm.m4a"`（支持 `.m4a` / `.mp3` / `.wav` / `.aac`）。
 
 ### 2. 本地运行 Three.js 实时 3D 漫游
 
 ```bash
 cd web
 npm install
-# 从 GitHub Releases 下载 hqu-campus-glb-assets.zip (~13 MB 压缩 / 31 个纯校内 GLB)
-# 解压到 web/public/ 下（得到 web/public/models/foliage_assets.glb 与 web/public/models/v7/*.glb）
+# 一键下载纯校内 GLB 模型包（31 个 GLB，~13.1 MB）并解压到 web/public/
+curl -L -o hqu-campus-glb-assets.zip https://github.com/XinHammer/hqu-xiamen-3d-campus/releases/download/v12.6.0/hqu-campus-glb-assets.zip
+unzip -o hqu-campus-glb-assets.zip -d public/
+rm hqu-campus-glb-assets.zip
 npm run dev
 ```
 
