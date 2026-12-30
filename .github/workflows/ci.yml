@@ -50,7 +50,24 @@ jobs:
 
       - name: Run offline host integration tests
         working-directory: blender
-        run: python v126_host_test.py
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          from fontTools.ttLib import TTCollection
+          ttc = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
+          sc_font = Path("/tmp/NotoSansCJKsc-Regular.otf")
+          col = TTCollection(str(ttc))
+          font = next(
+              (
+                  f for f in col.fonts
+                  if "SC" in ((f["name"].getDebugName(1) or "") + " " + (f["name"].getDebugName(4) or ""))
+              ),
+              col.fonts[0],
+          )
+          font.save(str(sc_font))
+          print("Extracted:", font["name"].getDebugName(4), "->", sc_font)
+          EOF
+          HQU_FONT_PATH=/tmp/NotoSansCJKsc-Regular.otf python v126_host_test.py
 
   web-build:
     runs-on: ubuntu-latest
