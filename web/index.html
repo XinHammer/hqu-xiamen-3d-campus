@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>华侨大学 · 厦门校区 3D 校园漫游 (V12.6 Open Source)</title>
+    <meta name="description" content="华侨大学厦门校区纯校内 1:1 3D 交互漫游（V12.6 开源版）：博士帽主楼楼顶发光校名、南/西门与郑年锦图书馆、683 米综合教学长廊、14 片运动球场、白鹭湖实时倒影与 5173 株校园写实植被。" />
+    <link rel="preload" href="./data/campus.json?v=10.0" as="fetch" crossorigin />
+    <link rel="preload" href="./data/plazas.json?v=9.6" as="fetch" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Minimal Loading Splash -->
+      <div id="loading-screen">
+        <div class="loading-card">
+          <div class="loading-crest">HQU</div>
+          <div class="loading-title">华侨大学 · 厦门校区</div>
+          <div class="loading-sub">集美大道 668 号 · V12.6 开源纯校内版 · 69 栋校内建筑、白鹭湖倒影与写实植被</div>
+          <div class="loading-bar-wrap">
+            <div id="loading-bar" class="loading-bar"></div>
+          </div>
+          <div id="loading-status" class="loading-status">正在加载校园地理数据...</div>
+        </div>
+      </div>
+
+      <!-- 3D Floating Landmark Labels Layer -->
+      <div id="labels-layer"></div>
+
+      <!-- Main HUD (toggleable via H for pure Douyin screen recording) -->
+      <div id="hud-root">
+        <!-- Top-left minimal location badge -->
+        <div class="hud-top-left">
+          <div class="brand-pill">
+            <span class="brand-dot"></span>
+            <span class="brand-name">华侨大学 · 厦门校区</span>
+            <span id="version-badge" class="version-badge">V12.6 开源版</span>
+          </div>
+          <div id="zone-pill" class="zone-pill">南大门 · 集美大道668号</div>
+        </div>
+
+        <!-- Top-right quick utility buttons -->
+        <div class="hud-top-right">
+          <button id="btn-fullscreen" class="icon-pill" title="全屏漫游 (F) · 全屏下自动锁定防误触 Ctrl+W 关闭网页">全屏</button>
+          <button id="btn-trees" class="icon-pill active" title="一键显隐校园写实植被 (V)">植被</button>
+          <button id="btn-clay-toggle" class="icon-pill" title="切换 V4 实景材质 / V4 纯白白模">白模</button>
+          <button id="btn-labels" class="icon-pill active" title="建筑名牌 (L)">名牌</button>
+          <button id="btn-minimap" class="icon-pill active" title="小地图 (M)">地图</button>
+          <button id="btn-hide-ui" class="icon-pill" title="纯净录屏模式 (H)">录屏</button>
+        </div>
+
+        <!-- Subtle top non-blocking streaming status pill -->
+        <div id="stream-pill" class="stream-pill hidden" aria-live="polite">
+          <span class="stream-dot"></span>
+          <span id="stream-text" class="stream-text">全校极速就绪 · 1:1 精模升级 0/13</span>
+          <span class="stream-meter"><span id="stream-meter-fill" class="stream-meter-fill"></span></span>
+          <button id="stream-retry" class="stream-retry hidden" type="button">重试</button>
+        </div>
+
+        <!-- Corner Minimap -->
+        <div id="minimap-panel" class="minimap-panel">
+          <canvas id="minimap-canvas" width="220" height="220"></canvas>
+          <div class="minimap-footer">
+            <span>N ↑</span>
+            <span id="coords-readout">集美大道 668 号</span>
+          </div>
+        </div>
+
+        <!-- Landmark Teleport Popover -->
+        <div id="landmarks-popover" class="landmarks-popover hidden">
+          <div class="popover-head">
+            <div class="popover-head-left">
+              <span>全校 V4 地标速览</span>
+              <span class="popover-sub">点击平滑飞镜 · 未载地标自动优先插队</span>
+            </div>
+            <button id="btn-close-landmarks" class="close-x" aria-label="关闭地标面板">×</button>
+          </div>
+          <div id="landmarks-grid" class="landmarks-grid"></div>
+        </div>
+
+        <!-- Bottom-center sleek floating dock -->
+        <div class="hud-dock">
+          <div class="dock-group" role="group" aria-label="视角模式">
+            <button class="dock-btn" data-mode="fpv" title="第一人称步行 (1)">步行</button>
+            <button class="dock-btn" data-mode="tpv" title="第三人称漫游 (2)">漫游</button>
+            <button class="dock-btn active" data-mode="drone" title="无人机航拍 (3)">航拍</button>
+            <button class="dock-btn" data-mode="cinema" title="电影级自动运镜 (4)">运镜</button>
+          </div>
+          <div class="dock-sep"></div>
+          <div class="dock-group" role="group" aria-label="时段光影">
+            <button class="dock-btn" data-time="dawn" title="清晨">清晨</button>
+            <button class="dock-btn" data-time="day" title="厦门晴朗午后">晴日</button>
+            <button class="dock-btn active" data-time="golden" title="黄金时刻电影斜阳与暖光灯窗">黄金</button>
+            <button class="dock-btn" data-time="sunset" title="厦门滨海日落">日落</button>
+            <button class="dock-btn" data-time="night" title="校园万家灯火夜景">夜景</button>
+          </div>
+          <div class="dock-sep"></div>
+          <button id="btn-landmarks" class="dock-btn accent" title="全校 12 大 V4 地标速览 (T)">V4地标</button>
+        </div>
+
+        <!-- Subtle bottom-left keycap whisper (fades after movement) -->
+        <div id="hint-whisper" class="hint-whisper">
+          <span>WASD 移动</span>
+          <span>拖拽 视角</span>
+          <span>Shift 加速</span>
+          <span>E/Q/C 升降</span>
+          <span>F 全屏防误关</span>
+          <span>T 地标速览</span>
+          <span>H 纯净录屏</span>
+        </div>
+
+        <!-- Subtle non-blocking keybind toast (e.g. Ctrl hint) -->
+        <div id="key-toast" class="key-toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Touch controls for mobile phones -->
+        <div id="touch-controls" class="touch-controls hidden">
+          <div id="touch-joystick" class="touch-joystick">
+            <div id="touch-knob" class="touch-knob"></div>
+          </div>
+          <div class="touch-alt-btns">
+            <button id="touch-up" class="touch-alt-btn">▲</button>
+            <button id="touch-down" class="touch-alt-btn">▼</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle floating restore pill when in pure cinema/recording mode (H) -->
+      <button id="btn-restore-ui" class="restore-ui-pill hidden">按 H 显示界面</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

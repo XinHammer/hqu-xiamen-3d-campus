@@ -1,0 +1,47 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build_out/
+web/dist/
+web/node_modules/
+blender/out/
+
+# Large binary 3D models & media (distributed via GitHub Releases)
+*.blend
+*.blend1
+*.blend2
+*.mp4
+*.mov
+*.mkv
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.ogg
+*.zip
+*.ttf
+*.exr
+web/public/models/*.glb
+web/public/models/v7/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.log
+
+# Private/local reference data (never commit)
+references/
+calibration/
+renders/
+*.env
+.env.*

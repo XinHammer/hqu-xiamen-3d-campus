@@ -1,0 +1,46 @@
+# Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2026 **XinHammer**
+
+This license applies to all **non-code creative and geometric assets** in this repository and its companion GitHub Releases, including:
+
+- 3D architectural geometry, watertight mesh JSON descriptors (`blender/modules/*_v4.json`), and pre-built `.glb` / `.blend` asset packs (`hqu-campus-glb-assets.zip`, `hqu-v126-colab-bundle.zip`)
+- Original project-authored camera and site binary arrays (`blender/data/v11_sites.npz`, `blender/data/flight.npy`)
+- Rendered showcase images (`assets/showcase/*.jpg`) and the silent 60-second cinema demo video (`HQU_V12_6_16x9_silent_demo.mp4`)
+
+> **Exception — OpenStreetMap-Derived Data (ODbL 1.0, not subject to CC BY-NC 4.0):**
+> `web/public/data/campus.json`, `web/public/data/plazas.json`, `web/public/data/south_gate_osm_exact.json`, and any other JSON files derived from OpenStreetMap are **explicitly excluded from CC BY-NC 4.0**. They are shared under the **Open Database License (ODbL) 1.0** (`© OpenStreetMap contributors`, <https://opendatacommons.org/licenses/odbl/1-0/>) without any NonCommercial restriction.
+
+> Source code (`.py`, `.ts`, `.js`, `.css`, `.html`, `.ipynb` scripts) is licensed separately under the **MIT License** — see [`LICENSE`](./LICENSE). Third-party software, fonts, textures, and data attributions are consolidated in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+
+---
+
+## Summary of Terms (Non-Commercial Open Source)
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material
+
+Under the following terms:
+
+- **Attribution** — You must give appropriate credit to **XinHammer**, provide a link to this repository and the license, and indicate if changes were made.
+- **NonCommercial** — You may **not** use the material for commercial purposes (including paid client deliveries, commercial games/experiences, paid SaaS products, stock asset resale, or monetized advertising campaigns) without prior written permission from XinHammer.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+## Full Legal Text
+
+The canonical legal text of CC BY-NC 4.0 is available at:
+<https://creativecommons.org/licenses/by-nc/4.0/legalcode>
+
+## Third-Party Asset Notices
+
+See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for full license texts, attribution blocks, and component listings.
+
+- **Draco Runtime Decoder (`web/public/draco/*`)**: Google Draco decoder files (`draco_decoder.js`, `draco_decoder.wasm`, `draco_wasm_wrapper.js`) are licensed under the **Apache License 2.0** (`Copyright 2016 The Draco Authors.`).
+- **Font (`NotoSansSC-VF.ttf`)**: Bundled only inside the GitHub Releases Colab archive (`hqu-v126-colab-bundle.zip`), licensed under the **SIL Open Font License 1.1** (see `blender/v126_Noto_OFL.txt`).
+- **Environment & PBR Textures**: Downloaded at runtime in Colab from **Poly Haven** (CC0 1.0 Public Domain Dedication), listed in `blender/data/polyhaven_manifest.json`.
+- **Map Baseline (ODbL 1.0 Exception)**: Road, building footprint, water boundaries, and derived campus JSON files (`web/public/data/campus.json`, `web/public/data/plazas.json`, `web/public/data/south_gate_osm_exact.json`) originate from **OpenStreetMap contributors** and are licensed under the **Open Database License (ODbL) 1.0** — excluded from CC BY-NC 4.0 and not subject to NonCommercial restrictions.
+- **Reference Imagery Disclaimer (No Redistribution)**: 建模阶段曾参考公开街景与卫星影像（如百度街景、Esri、高德地图等）以核对建筑比例与立面形态；本仓库及 GitHub Releases 发行包均不包含、亦不再分发任何上述第三方平台的原始影像像素数据。 *(Public street-view and satellite imagery — such as Baidu Street View, Esri, and Amap/AutoNavi — were consulted solely as visual reference during modeling to verify building proportions and facade forms; neither this repository nor any GitHub Release archive contains or redistributes raw pixel imagery from those platforms.)*
+- **Audio**: No third-party copyrighted audio is included anywhere in this repository or its GitHub Releases. Users supply their own licensed or royalty-free BGM if desired.
+- **Institutional Marks**: Campus names and signage geometry (e.g., Huaqiao University inscription) are included solely for faithful non-commercial academic/educational visualization and remain subject to the respective institution's trademark and archival rights.
